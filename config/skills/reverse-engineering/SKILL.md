@@ -53,6 +53,18 @@ Cross-check important findings with at least two independent signals when practi
 
 Use `templates/report.md`. Include scope, environment, evidence index, findings, confidence, limitations, and unverified hypotheses.
 
+## Installed runtime (2026-10-21)
+
+Use `scripts/re_mcp.py` as an on-demand stdio MCP bridge from the bash tool. This is not native Pi tool registration; no persistent server or public port is enabled. Each invocation opens a new session, so browser state is not preserved between calls. `--approved` is a caller attestation, not an authorization-manifest enforcement mechanism; review scope before using it.
+
+- `scripts/re_mcp.py chrome` lists browser tools.
+- `scripts/re_mcp.py chrome --tool list_pages --approved` starts an isolated headless browser.
+- `scripts/re_mcp.py jadx --target /path/to/authorized.jar --approved` lists JADX MCP tools for that input. This is skylot's `jadx-mcp`, not zinja-coder's GUI-based JADX-AI plugin.
+- `scripts/re_mcp.py ghidra --target /path/to/authorized.bin --approved` starts headless analysis with discard-on-exit.
+- Add `--tool NAME --args '{...}'` to invoke a reviewed operation. Mutation tools may exist in the upstream catalogs; do not invoke them without separate scope approval.
+- CLI: `~/.local/bin/jadx`, `~/.local/bin/ghidraAnalyzeHeadless`, `~/.local/bin/mitmdump`.
+- The Ubuntu `/usr/bin/mitmproxy` has an OpenSSL dependency conflict. Use the isolated `~/.local/bin/mitmproxy` instead.
+
 ## MCP priority and compatibility
 
 - Chrome DevTools MCP is the first-choice browser adapter. Verify the package, transport, browser version, and permission model before installation.
