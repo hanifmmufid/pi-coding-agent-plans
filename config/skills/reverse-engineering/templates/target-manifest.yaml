@@ -1,0 +1,14 @@
+case_id: replace-with-case-id
+target: /absolute/path/or-authorized-url
+target_type: website|android|binary|protocol
+authorized: false
+authorization_basis: ""
+scope:
+  read_network: false
+  dynamic_analysis: false
+  install_or_execute: false
+  mutate_target: false
+  intercept_traffic: false
+owner: ""
+time_window: ""
+notes: ""
