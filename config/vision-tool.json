@@ -1,6 +1,6 @@
 {
   "provider": "litellm",
-  "model": "yond-gpt-6-astra",
+  "model": "nut-deepseek-v4.1-flash-1017",
   "maxDimension": 1568,
   "jpegQuality": 85,
   "defaultReasoningEffort": "medium",

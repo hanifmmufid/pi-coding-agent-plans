@@ -1,7 +1,7 @@
 {
   "lastChangelogVersion": "0.85.1",
   "defaultProvider": "litellm",
-  "defaultModel": "yond-gpt-6-astra",
+  "defaultModel": "nut-deepseek-v4.1-flash-1017",
   "packages": [
     "npm:@sentiolabs/pi-frontend-design",
     "npm:@scottrbk/browser-screenshot",

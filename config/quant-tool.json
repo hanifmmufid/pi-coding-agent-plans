@@ -1,10 +1,11 @@
 {
   "provider": "litellm",
-  "model": "nut-deepseek-v4.1-flash",
+  "model": "nut-deepseek-v4.1-flash-1017",
   "fallbacks": [
-    "yond-gpt-6-astra"
+    "nut-claude-haiku-5-5",
+    "nut-mimo-v2.6-flash"
   ],
-  "maxTokens": 32000,
+  "maxTokens": 16000,
   "temperature": 0,
   "retries": 2,
   "enabled": true
