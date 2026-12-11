@@ -12,6 +12,19 @@
 - Do not expand scope unless required to satisfy the requested behavior.
 - Never silently change frozen requirements.
 
+## Tool Calling Discipline (GLOBAL)
+
+- Always emit tool calls through the native tools interface. Never write tool calls as
+  XML or plain text (e.g. `<bash><parameter name="command">...`) inside text or reasoning —
+  that form is never executed and silently wastes the turn.
+- If your reasoning starts repeating the same block, break out immediately: emit the
+  native tool call (or a short final answer) instead of continuing the repetition.
+- After a tool result, keep working until the objective is met. Do not end a turn with
+  prose alone when a tool call is still needed, and do not stop just because a previous
+  attempt looked malformed.
+- The global `tool-call-guard` extension auto-recovers such turns. If you receive a
+  short correction message from it, comply once and continue the task.
+
 ## Modes
 
 Learning Mode is never the default. Select the workflow from the user's explicit request; if no mode is stated, use EXECUTION.
