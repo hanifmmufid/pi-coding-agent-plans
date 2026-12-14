@@ -34,15 +34,25 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 // ===== Detektor (di-export agar bisa dites unit secara terpisah) =====
 
+/**
+ * Pola tool-call DSML: `<｜DSML｜ invoke name="bash">`, `</｜DSML｜ invoke>`.
+ *
+ * Model menulis format ini sejak 2026-12-14 (sebelumnya `<parameter name=...>`),
+ * sehingga regex pola lama tidak cocok dan pemulihan tidak pernah terpicu.
+ * `｜` = U+FF5C FULLWIDTH VERTICAL LINE; versi ASCII `|` juga diterima.
+ * `<｜place｜>` (tokenizer position marker) sengaja TIDAK tercakup.
+ */
+const DSML_TOOL_RE = /<[/]?\s*[|\uFF5C]\s*DSML\s*[|\uFF5C]/;
+
 /** Ada indikasi model menulis tool call sebagai XML. */
 export function containsToolXml(text: string): boolean {
 	if (!text) return false;
-	return /<parameter\s+name=/.test(text) || /<\/(bash|read|write|edit|describe_image)>/.test(text);
+	return /<parameter\s+name=/.test(text) || /<\/(bash|read|write|edit|describe_image)>/.test(text) || DSML_TOOL_RE.test(text);
 }
 
 /** Ada marker tool-XML di dalam potongan teks. */
 function hasXmlMarker(s: string): boolean {
-	return /<\/?[a-z_]+>|<parameter\s+name=/.test(s);
+	return /<\/?[a-z_]+>|<parameter\s+name=/.test(s) || DSML_TOOL_RE.test(s);
 }
 
 /**
