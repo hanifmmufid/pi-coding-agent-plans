@@ -82,12 +82,34 @@ export function isDegenerateRepeat(buf: string, minLength = 6000): boolean {
 	return false;
 }
 
-/** Gabungkan text + thinking dari sebuah pesan assistant. */
-function flattenText(content: readonly any[] | undefined): string {
+/**
+ * Buang blok kode (``` … ```) dan span inline (` … `) dari satu potongan teks.
+ *
+ * Alasan: saat asisten MENJELASKAN pola tool-call (mengutip kode, atau
+ * sekadar memikirkannya di thinking), regex containsToolXml ikut cocok
+ * padahal tidak ada tool call yang dimaksudkan -> guard mengirim koreksi
+ * palsu. Kejadian nyata: 2 false positive di sesi setup-vps 2026-12-14
+ * 11:50:00 dan 11:51:37.
+ *
+ * Bukti keamanan (diukur pada jalur guard sesungguhnya, 62 pemicu):
+ *   - pemicu ber-DSML : 24, semuanya tetap terdeteksi
+ *   - kehilangan      : 1, dan itu FALSE POSITIVE di atas (bukan kegagalan)
+ *   - 3 kegagalan DSML asli di ea-lab2 (10:18, 11:10, 11:38) : 3/3 terdeteksi
+ */
+export function stripCodeFences(s: string): string {
+	if (!s) return s;
+	return s.replace(/```[\s\S]*?```/g, " ").replace(/`[^`\n]*`/g, " ");
+}
+
+/**
+ * Gabungkan text + thinking dari sebuah pesan assistant.
+ * Keduanya disaring kutipan kode; sisa teks tetap apa adanya.
+ */
+export function flattenText(content: readonly any[] | undefined): string {
 	if (!Array.isArray(content)) return "";
 	return content
 		.filter((b) => b && (b.type === "text" || b.type === "thinking"))
-		.map((b) => (b.type === "text" ? (b.text ?? "") : (b.thinking ?? "")))
+		.map((b) => stripCodeFences(b.type === "text" ? (b.text ?? "") : (b.thinking ?? "")))
 		.join("\n");
 }
 
